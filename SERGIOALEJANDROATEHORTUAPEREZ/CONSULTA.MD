@@ -9,8 +9,23 @@
 
 **[ESPACIO PARA TU RESPUESTA 1]**
 
----
+El **Call Stack** (pila de llamadas) es una estructura de datos que utiliza JavaScript para **llevar el control de las funciones que se están ejecutando**.  
+Cada vez que se llama una función, esta se apila (se coloca encima) en el *Call Stack*. Cuando una función termina, se retira (se desapila).  
+JavaScript ejecuta las tareas de manera **sincrónica y en un solo hilo**, por eso el *Call Stack* es fundamental para mantener el orden.
 
+**Analogía del mundo real:**  
+Imagina una pila de platos. Cada vez que llamas una función, agregas un plato encima. Solo puedes quitar el plato que está arriba (último en entrar, primero en salir). Así funciona el *Call Stack*: si se acumulan demasiados platos sin sacar, la pila se desborda.
+
+Este error ocurre cuando el *Call Stack* se llena debido a **llamadas infinitas o recursión sin condición de salida**. En otras palabras, el programa nunca termina de ejecutar funciones y la pila colapsa.
+
+**Ejemplo:**
+```javascript
+function infinito() {
+  infinito(); // Llamada recursiva sin fin
+}
+
+infinito(); // Provoca "Maximum call stack size exceeded"
+```
 ### Pregunta 2: Los Callbacks
 
 * **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
