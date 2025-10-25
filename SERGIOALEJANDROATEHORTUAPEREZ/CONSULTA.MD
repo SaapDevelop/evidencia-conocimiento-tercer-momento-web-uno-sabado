@@ -149,3 +149,29 @@ fetch('https://rickandmortyapi.com/api/character/2')
 * **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
 
 **[ESPACIO PARA TU RESPUESTA 5]**
+
+- `async` marca una función que siempre devuelve una promesa.  
+- `await` pausa la ejecución hasta que la promesa se resuelva.
+
+Resuelven el problema de la **legibilidad**, haciendo que el código asíncrono se vea **como si fuera sincrónico**, evitando el uso excesivo de `.then()`.
+
+Significa que **no crean una nueva forma de asincronismo**, sino que son una **forma más simple y legible de usar promesas**.  
+Debajo del código, sigue funcionando con `.then()` y `.catch()`.
+
+Reescritura del ejemplo anterior usando `async/await` y `try...catch`:
+
+```javascript
+async function obtenerPersonaje() {
+  try {
+    const respuesta = await fetch('https://rickandmortyapi.com/api/character/2');
+    const datos = await respuesta.json();
+    console.log('Personaje:', datos.name);
+  } catch (error) {
+    console.error('Error:', error);
+  } finally {
+    console.log('Petición finalizada');
+  }
+}
+
+obtenerPersonaje();
+```
