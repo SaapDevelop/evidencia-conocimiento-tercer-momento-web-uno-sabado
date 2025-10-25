@@ -120,7 +120,27 @@ Permiten enviar solicitudes (GET, POST, PUT, DELETE), ver respuestas, estados y 
 
 **[ESPACIO PARA TU RESPUESTA 4]**
 
----
+Una **Promesa** es un objeto que representa el **resultado eventual (éxito o error)** de una operación asíncrona.
+
+**Estados:**
+1. `pending`: la promesa está en proceso.
+2. `fulfilled`: la promesa se resolvió correctamente (éxito).
+3. `rejected`: ocurrió un error o falla.
+
+Las promesas permiten **encadenar operaciones asíncronas** de forma más clara.  
+Los métodos `.then()`, `.catch()` y `.finally()` organizan el flujo:
+
+```javascript
+fetch('https://rickandmortyapi.com/api/character/2')
+  .then(response => response.json())
+  .then(data => console.log(data.name))
+  .catch(error => console.error('Error:', error))
+  .finally(() => console.log('Petición finalizada'));
+```
+
+- `.then()` → se ejecuta si la promesa se cumple.  
+- `.catch()` → se ejecuta si la promesa falla.  
+- `.finally()` → se ejecuta siempre, sin importar el resultado.
 
 ### Pregunta 5: Async/Await (Azúcar sintáctico)
 
