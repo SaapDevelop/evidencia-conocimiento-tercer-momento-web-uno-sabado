@@ -85,7 +85,33 @@ Este patrón fue reemplazado por **Promesas** y luego por **async/await**.
 
 **[ESPACIO PARA TU RESPUESTA 3]**
 
----
+Una **API (Application Programming Interface)** es un conjunto de reglas que permite que **dos aplicaciones se comuniquen entre sí**.  
+Ejemplo: una app del clima usa una API para pedir información a un servidor meteorológico sin tener que hacer todos los cálculos ella misma.
+
+Una **API REST** (Representational State Transfer) es un tipo de API que sigue principios como:
+- Usa **HTTP** para enviar y recibir datos.
+- Organiza los recursos con **URLs**.
+- Usa métodos como **GET, POST, PUT, DELETE**.
+- Devuelve información en **JSON** (normalmente).
+
+Un **Endpoint** es una **ruta específica** dentro de una API que permite acceder a un recurso concreto.
+
+En la URL:  
+👉 `https://rickandmortyapi.com/api/character/2`
+
+- El endpoint es: `/api/character/2`  
+- Este endpoint devuelve los datos del **personaje con ID 2**, por ejemplo: “Morty Smith”.
+
+Sirven para **probar y consumir APIs** sin necesidad de escribir código.  
+Permiten enviar solicitudes (GET, POST, PUT, DELETE), ver respuestas, estados y encabezados, y así verificar que las APIs funcionen correctamente.
+
+| **Rango** | **Propósito General** | **Ejemplo** | **Significado** |
+|------------|------------------------|--------------|-----------------|
+| **100–199** | Respuestas informativas | `100 Continue` | El servidor recibió la solicitud y el cliente puede continuar. |
+| **200–299** | Éxito | `200 OK` | La solicitud fue exitosa y el servidor devolvió la respuesta. |
+| **300–399** | Redirecciones | `301 Moved Permanently` | El recurso fue movido a otra URL. |
+| **400–499** | Errores del cliente | `404 Not Found` | El recurso solicitado no existe o la URL está mal escrita. |
+| **500–599** | Errores del servidor | `500 Internal Server Error` | El servidor falló al procesar la solicitud. |
 
 ### Pregunta 4: Las Promesas (La solución elegante)
 
