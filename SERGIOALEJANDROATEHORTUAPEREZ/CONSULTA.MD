@@ -33,7 +33,42 @@ infinito(); // Provoca "Maximum call stack size exceeded"
 
 **[ESPACIO PARA TU RESPUESTA 2]**
 
----
+Un **callback** es una función que se pasa como argumento a otra función, para que se ejecute **una vez que una tarea haya terminado**.  
+En el contexto asíncrono, se usaban para **esperar el resultado de operaciones que tardan un tiempo**, como leer archivos o hacer peticiones a servidores.
+
+**Ejemplo:**
+```javascript
+function saludar(nombre, callback) {
+  console.log("Hola " + nombre);
+  callback();
+}
+
+saludar("Sergio", () => {
+  console.log("Bienvenido al sistema.");
+});
+```
+
+El **Callback Hell** ocurre cuando se encadenan demasiados callbacks dentro de otros callbacks, formando una pirámide difícil de leer y mantener.
+
+**Ejemplo:**
+```javascript
+getUser(function(user) {
+  getPosts(user.id, function(posts) {
+    getComments(posts[0].id, function(comments) {
+      getLikes(comments[0].id, function(likes) {
+        console.log("Likes:", likes);
+      });
+    });
+  });
+});
+```
+
+**Problema:**  
+- Difícil de leer (estructura en forma de pirámide).  
+- Complicado de mantener o depurar.  
+- Manejar errores se vuelve confuso.  
+
+Este patrón fue reemplazado por **Promesas** y luego por **async/await**.
 
 ### Pregunta 3: El Mundo de las APIs 
 
